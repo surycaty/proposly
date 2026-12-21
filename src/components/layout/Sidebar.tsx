@@ -50,11 +50,13 @@ export function Sidebar({ locale, dictionary }: SidebarProps) {
 
             <nav className="sidebar-nav">
                 {menuItems.map((item) => {
+                    const normalizedPath = pathname.replace(/\/$/, "");
+
                     const isActive =
                         item.id === "dashboard"
-                            ? pathname === item.href
-                            : pathname === item.href ||
-                            pathname.startsWith(`${item.href}/`);
+                            ? normalizedPath === item.href
+                            : normalizedPath === item.href ||
+                            normalizedPath.startsWith(`${item.href}/`);
 
                     return (
                         <Link

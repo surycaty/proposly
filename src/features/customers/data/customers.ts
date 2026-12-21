@@ -1,0 +1,51 @@
+
+import type { Customer } from "../types/customer";
+
+export const mockCustomers: Customer[] = [
+    {
+        id: "customer-001",
+        organizationId: "org-001",
+        type: "individual",
+        name: "João Silva",
+        email: "joao@email.com",
+        phone: "+55 11 99999-9999",
+        taxId: "12345678900",
+        taxIdType: "CPF",
+        createdAt: "2026-12-10T10:00:00Z",
+        updatedAt: "2026-12-10T10:00:00Z",
+    },
+    {
+        id: "customer-002",
+        organizationId: "org-001",
+        type: "business",
+        companyName: "Tech Solutions Ltda.",
+        contactName: "Maria Oliveira",
+        email: "contato@techsolutions.com",
+        phone: "+55 11 3333-4444",
+        taxId: "12345678000199",
+        taxIdType: "CNPJ",
+        createdAt: "2026-12-11T10:00:00Z",
+        updatedAt: "2026-12-11T10:00:00Z",
+    },
+    {
+        id: "customer-003",
+        organizationId: "org-001",
+        type: "individual",
+        name: "Ana Costa",
+        email: "ana@email.com",
+        phone: "+55 21 98888-7777",
+        createdAt: "2026-12-12T10:00:00Z",
+        updatedAt: "2026-12-12T10:00:00Z",
+    },
+    {
+        id: "customer-004",
+        organizationId: "org-001",
+        type: "business",
+        companyName: "Casa & Jardim",
+        contactName: "Carlos Mendes",
+        email: "contato@casaejardim.com",
+        phone: "+55 11 2222-3333",
+        createdAt: "2026-12-13T10:00:00Z",
+        updatedAt: "2026-12-13T10:00:00Z",
+    },
+];

@@ -1,22 +1,26 @@
 
 "use client";
 
-import { useState } from "react";
+import {useState} from "react";
 
-import { mockCustomers } from "@/features/customers/data/customers";
-import { CustomerList } from "@/features/customers/components/CustomerList";
-import { CustomerFormModal } from "@/features/customers/components/CustomerFormModal";
+import {useCustomers} from "@/features/customers/hooks/useCustomers";
+import {CustomerList} from "@/features/customers/components/CustomerList";
+import {CustomerFormModal} from "@/features/customers/components/CustomerFormModal";
 
-import type {
-    Customer,
-    CreateCustomerInput,
-} from "@/features/customers/types/customer";
+import type {CreateCustomerInput, Customer,} from "@/features/customers/types/customer";
 
 export default function CustomersPage() {
-    const [customers, setCustomers] = useState<Customer[]>(mockCustomers);
+
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [selectedCustomer, setSelectedCustomer] =
-        useState<Customer | null>(null);
+    const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
+    const {
+        customers,
+        isLoaded,
+        addCustomer,
+        updateCustomer,
+        deleteCustomer,
+    } = useCustomers();
+
 
     function handleNewCustomer() {
         setSelectedCustomer(null);
@@ -41,39 +45,17 @@ export default function CustomersPage() {
             return;
         }
 
-        setCustomers((current) =>
-            current.filter((item) => item.id !== customer.id)
-        );
+        deleteCustomer(customer.id);
     }
 
     function handleSaveCustomer(input: CreateCustomerInput) {
-        const now = new Date().toISOString();
-
         if (selectedCustomer) {
-            setCustomers((current) =>
-                current.map((customer) =>
-                    customer.id === selectedCustomer.id
-                        ? {
-                            ...input,
-                            id: selectedCustomer.id,
-                            organizationId: selectedCustomer.organizationId,
-                            createdAt: selectedCustomer.createdAt,
-                            updatedAt: now,
-                        } as Customer
-                        : customer
-                )
-            );
+            updateCustomer(selectedCustomer.id, input);
         } else {
-            const newCustomer: Customer = {
-                ...input,
-                id: crypto.randomUUID(),
-                organizationId: "org-001",
-                createdAt: now,
-                updatedAt: now,
-            };
-
-            setCustomers((current) => [...current, newCustomer]);
+            addCustomer(input);
         }
+
+        handleCloseModal();
     }
 
     function handleCloseModal() {
@@ -97,11 +79,15 @@ export default function CustomersPage() {
                 </button>
             </section>
 
-            <CustomerList
-                customers={customers}
-                onEdit={handleEditCustomer}
-                onDelete={handleDeleteCustomer}
-            />
+            {isLoaded ? (
+                <CustomerList
+                    customers={customers}
+                    onEdit={handleEditCustomer}
+                    onDelete={handleDeleteCustomer}
+                />
+            ) : (
+                <p>Carregando clientes...</p>
+            )}
 
             <CustomerFormModal
                 isOpen={isModalOpen}

@@ -1,5 +1,5 @@
-
 from fastapi import FastAPI
+from app.api.routes import health, customers
 
 app = FastAPI(
     title="Proposly API",
@@ -7,13 +7,8 @@ app = FastAPI(
     version="0.1.0",
 )
 
-
-@app.get("/health")
-def health_check():
-    return {
-        "status": "ok",
-        "application": "Proposly API",
-    }
+app.include_router(health.router)
+app.include_router(customers.router)
 
 
 @app.get("/")
